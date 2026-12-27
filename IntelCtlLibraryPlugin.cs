@@ -21,7 +21,12 @@ namespace FanControl.IntelCtlLibraryPlugin
         {
             if (_apiHandle != null)
             {
-                CtlLibrary.ctlClose(_apiHandle).ThrowIfError("Close");
+                ctl_result_t closeResult = CtlLibrary.ctlClose(_apiHandle);
+                if (closeResult != ctl_result_t.CTL_RESULT_SUCCESS_STILL_OPEN_BY_ANOTHER_CALLER)
+                {
+                    closeResult.ThrowIfError("Close");
+                }
+
                 _apiHandle = null;
             }
 
